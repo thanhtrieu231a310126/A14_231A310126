@@ -1,0 +1,14 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+app/build/
+captures/
+.externalNativeBuild
+.cxx
+# Khóa ký và mật khẩu: tuyệt đối không đưa lên Git
+keystore.properties
+*.jks
+*.keystore
