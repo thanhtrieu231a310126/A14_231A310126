@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Quản lý sinh viên A14</string>
+    <string name="add">Thêm sinh viên</string>
+    <string name="edit">Sửa sinh viên</string>
+    <string name="save">Lưu</string>
+    <string name="update">Cập nhật</string>
+    <string name="code">Mã sinh viên</string>
+    <string name="name">Họ tên</string>
+    <string name="class_name">Lớp</string>
+    <string name="score">Điểm</string>
+    <string name="email">Email (tùy chọn)</string>
+    <string name="empty">Danh sách sinh viên trống</string>
+    <string name="no_results">Không tìm thấy sinh viên</string>
+    <string name="search">Tìm tên, mã hoặc lớp</string>
+    <string name="sort_name">Sắp xếp theo tên</string>
+    <string name="sort_score">Điểm giảm dần</string>
+    <string name="sort_code">Sắp xếp theo mã</string>
+    <string name="delete_all">Xóa danh sách</string>
+    <string name="export">Xuất CSV</string>
+    <string name="delete">Xóa</string>
+    <string name="cancel">Hủy</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="required">Vui lòng nhập thông tin</string>
+    <string name="duplicate">Mã sinh viên đã tồn tại</string>
+    <string name="invalid_score">Điểm phải từ 0 đến 10</string>
+    <string name="saved">Đã lưu</string>
+    <string name="missing">Không tìm thấy bản ghi</string>
+    <string name="failed">Không thực hiện được thao tác</string>
+</resources>
