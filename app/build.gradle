@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+// Đọc mật khẩu kho khóa từ keystore.properties ở thư mục gốc dự án.
+// Tệp đó và tệp .jks nằm trong .gitignore, không commit lên Git.
+def khoaProps = new Properties()
+def khoaFile = rootProject.file('keystore.properties')
+if (khoaFile.exists()) {
+    khoaFile.withInputStream { khoaProps.load(it) }
+}
+
+android {
+    namespace 'vn.edu.vhu.ltdd.a13crud'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'vn.edu.vhu.ltdd.a12sqlite'
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            if (khoaFile.exists()) {
+                storeFile file(khoaProps['storeFile'])
+                storePassword khoaProps['storePassword']
+                keyAlias khoaProps['keyAlias']
+                keyPassword khoaProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = (project.findProperty('minifyRelease') ?: 'true').toBoolean()
+            shrinkResources = (project.findProperty('minifyRelease') ?: 'true').toBoolean()
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (khoaFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies { testImplementation 'junit:junit:4.13.2' }
